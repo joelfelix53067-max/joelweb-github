@@ -3,15 +3,15 @@ tailwind.config = {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Inter', 'sans-serif'],
-                heading: ['Plus Jakarta Sans', 'sans-serif'],
+                sans: ['DM Sans', 'sans-serif'],
+                heading: ['Space Grotesk', 'sans-serif'],
+                mono: ['JetBrains Mono', 'monospace'],
             },
             colors: {
-                dark: {
-                    950: '#090D16',
-                    900: '#0F172A',
-                    800: '#1E293B',
-                    700: '#334155',
+                base: {
+                    950: '#0A0A0B',
+                    900: '#121214',
+                    800: '#1C1C20',
                 }
             }
         }
@@ -49,11 +49,11 @@ copyBtn.addEventListener('click', () => {
     navigator.clipboard.writeText(email).then(() => {
         const originalText = copyText.textContent;
         copyText.textContent = 'Email Tersalin!';
-        copyBtn.classList.add('border-indigo-500', 'text-indigo-300');
+        copyBtn.classList.add('border-emerald-500', 'text-emerald-400');
         
         setTimeout(() => {
             copyText.textContent = originalText;
-            copyBtn.classList.remove('border-indigo-500', 'text-indigo-300');
+            copyBtn.classList.remove('border-emerald-500', 'text-emerald-400');
         }, 2000);
     });
 });
