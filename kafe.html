@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhinneka Brew — Specialty Coffee & Kitchen Medan</title>
+    
+    <!-- Google Fonts: Fraunces (Editorial Serif) & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Fraunces', 'serif'],
+                    },
+                    colors: {
+                        espresso: {
+                            950: '#0E0C0A',
+                            900: '#161310',
+                            800: '#231E19',
+                        },
+                        copper: {
+                            400: '#DFA366',
+                            500: '#C88A4B',
+                            600: '#A86E34',
+                        },
+                        cream: '#F5F0E8'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0E0C0A; }
+        ::-webkit-scrollbar-thumb { background: #2E2720; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #C88A4B; }
+    </style>
+</head>
+<body class="bg-espresso-950 text-stone-300 font-sans antialiased selection:bg-copper-500/30 selection:text-cream">
+
+    <!-- NAVBAR -->
+    <header class="fixed top-0 w-full z-40 bg-espresso-950/85 backdrop-blur-md border-b border-stone-800/70">
+        <div class="max-w-6xl mx-auto px-6 h-18 py-4 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <span class="w-9 h-9 rounded-full bg-copper-500/15 border border-copper-500/40 flex items-center justify-center text-copper-400">
+                    <i data-lucide="coffee" class="w-4 h-4"></i>
+                </span>
+                <div>
+                    <span class="font-serif font-bold text-lg text-cream tracking-tight block leading-none">Bhinneka Brew</span>
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-stone-500">Roastery & Kitchen</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-400">
+                <a href="#cerita" class="hover:text-cream transition-colors">Tentang</a>
+                <a href="#menu" class="hover:text-cream transition-colors">Menu</a>
+                <a href="#reservasi" class="hover:text-cream transition-colors">Reservasi Meja</a>
+                <a href="#lokasi" class="hover:text-cream transition-colors">Lokasi</a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-3">
+                <!-- Tombol Keranjang Pre-Order -->
+                <button onclick="toggleCartDrawer()" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-copper-500 hover:bg-copper-400 text-espresso-950 font-semibold text-xs transition-all">
+                    <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+                    <span>Pre-Order</span>
+                    <span id="cart-badge" class="px-1.5 py-0.2 rounded-full bg-espresso-950 text-cream text-[10px] font-bold">0</span>
+                </button>
+
+                <!-- Tombol Kembali ke Portofolio -->
+                <a href="../index.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-espresso-900 hover:bg-espresso-800 text-stone-400 hover:text-cream text-xs border border-stone-800 transition-colors">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                    <span>Portofolio</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- 1. HERO SECTION -->
+        <section class="relative min-h-screen flex items-center pt-24 pb-16 px-6 overflow-hidden">
+            <!-- Background Image dengan Overlay Gelap -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1920&q=80" 
+                     alt="Suasana Seduh Kopi Bhinneka Brew" 
+                     class="w-full h-full object-cover object-center opacity-35">
+                <div class="absolute inset-0 bg-gradient-to-t from-espresso-950 via-espresso-950/75 to-espresso-950/60"></div>
+            </div>
+
+            <div class="max-w-6xl mx-auto w-full relative z-10">
+                <div class="max-w-2xl">
+                    <!-- Live Open/Closed Badge -->
+                    <div id="store-status-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-espresso-900/90 border border-stone-800 text-xs font-medium text-stone-300 mb-6">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>Buka Hari Ini &bull; 08.00 – 23.00 WIB</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-cream leading-[1.1] tracking-tight mb-5">
+                        Seduhan Presisi untuk Ruang Temu yang Hangat.
+                    </h1>
+
+                    <p class="text-stone-300 text-base md:text-lg leading-relaxed mb-8 max-w-xl">
+                        Biji kopi Arabika pilihan dari dataran tinggi Sumatera yang disangrai setiap minggu. Nikmati langsung di ruang baca kami atau pesan terlebih dahulu tanpa perlu mengantre.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4">
+                        <a href="#menu" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-copper-500 hover:bg-copper-400 text-espresso-950 font-bold text-sm transition-all">
+                            <span>Jelajahi Menu</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#reservasi" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-espresso-900/90 hover:bg-espresso-800 text-cream font-medium text-sm border border-stone-700 transition-all">
+                            <i data-lucide="calendar" class="w-4 h-4 text-copper-400"></i>
+                            <span>Reservasi Meja</span>
+                        </a>
+                    </div>
+
+                    <!-- Highlight Fasilitas Kafe -->
+                    <div class="grid grid-cols-3 gap-6 pt-12 mt-12 border-t border-stone-800/80 max-w-lg">
+                        <div>
+                            <p class="font-serif text-xl font-bold text-cream">100%</p>
+                            <p class="text-xs text-stone-400 mt-0.5">Arabika Gayo & Mandailing</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-xl font-bold text-cream">150 Mbps</p>
+                            <p class="text-xs text-stone-400 mt-0.5">Wi-Fi & Colokan Tiap Meja</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-xl font-bold text-cream">4.9 / 5</p>
+                            <p class="text-xs text-stone-400 mt-0.5">Rating 850+ Pelanggan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. CERITA & SUASANA (ABOUT) -->
+        <section id="cerita" class="py-24 px-6 border-t border-stone-800/70">
+            <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-12 items-center">
+                <div class="md:col-span-6">
+                    <div class="relative rounded-2xl overflow-hidden border border-stone-800">
+                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=80" 
+                             alt="Interior Kafe Bhinneka Brew" 
+                             class="w-full h-[380px] object-cover">
+                        <div class="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-espresso-950/90 backdrop-blur-md border border-stone-800 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs font-semibold text-cream">Slow Bar & Roastery</p>
+                                <p class="text-[11px] text-stone-400">Sesi cupping gratis setiap Sabtu pukul 16.00</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-copper-500/15 text-copper-400 text-[11px] font-medium">Medan</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-6 space-y-5">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-copper-400">Filosofi Kami</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold text-cream leading-tight">
+                        Dari Petani Lokal hingga ke Cangkir Anda.
+                    </h2>
+                    <p class="text-stone-400 text-sm md:text-base leading-relaxed">
+                        Bhinneka Brew hadir dengan satu tujuan sederhana: menyajikan beragam karakter kopi Nusantara dalam satu ruang yang nyaman dan inklusif. Baik Anda datang untuk menyelesaikan pekerjaan dengan laptop, berdiskusi santai, maupun sekadar menikmati segelas es kopi susu di sore hari.
+                    </p>
+                    <ul class="space-y-3 pt-2 text-sm text-stone-300">
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-copper-400 shrink-0"></i>
+                            <span>Disangrai dalam batch kecil (fresh roast) setiap hari Senin & Kamis.</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-copper-400 shrink-0"></i>
+                            <span>Tersedia pilihan susu Oatside & Almond untuk semua menu berbasis espresso.</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-copper-400 shrink-0"></i>
+                            <span>Area Indoor bebas asap rokok & Outdoor taman terbuka yang sejuk.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. MENU & PRE-ORDER INTERAKTIF -->
+        <section id="menu" class="py-24 px-6 bg-espresso-900/50 border-t border-stone-800/70">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-copper-400">Daftar Sajian</span>
+                        <h2 class="font-serif text-3xl md:text-4xl font-bold text-cream mt-1">
+                            Menu Favorit & Musiman
+                        </h2>
+                    </div>
+
+                    <!-- Filter Kategori -->
+                    <div class="flex flex-wrap gap-2" id="menu-filters">
+                        <button data-cat="Semua" class="menu-tab px-4 py-2 rounded-full text-xs font-semibold bg-copper-500 text-espresso-950 transition-colors">Semua</button>
+                        <button data-cat="Signature" class="menu-tab px-4 py-2 rounded-full text-xs font-medium bg-espresso-900 text-stone-400 hover:text-cream border border-stone-800 transition-colors">Signature Coffee</button>
+                        <button data-cat="Non-Coffee" class="menu-tab px-4 py-2 rounded-full text-xs font-medium bg-espresso-900 text-stone-400 hover:text-cream border border-stone-800 transition-colors">Non-Coffee</button>
+                        <button data-cat="Kitchen" class="menu-tab px-4 py-2 rounded-full text-xs font-medium bg-espresso-900 text-stone-400 hover:text-cream border border-stone-800 transition-colors">Kitchen & Pastry</button>
+                    </div>
+                </div>
+
+                <!-- Grid Kartu Menu -->
+                <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Item menu di-render oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. RESERVASI MEJA (BOOKING FORM) -->
+        <section id="reservasi" class="py-24 px-6 border-t border-stone-800/70">
+            <div class="max-w-6xl mx-auto">
+                <div class="rounded-3xl bg-espresso-900 border border-stone-800 p-8 md:p-12 grid lg:grid-cols-12 gap-10 items-center">
+                    
+                    <div class="lg:col-span-5 space-y-4">
+                        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-copper-400">Reservasi Tempat</span>
+                        <h2 class="font-serif text-3xl font-bold text-cream leading-tight">
+                            Amankan Meja Sebelum Anda Datang.
+                        </h2>
+                        <p class="text-stone-400 text-sm leading-relaxed">
+                            Hindari kehabisan tempat saat jam sibuk atau akhir pekan. Pilih area favorit Anda dan konfirmasi instan tanpa biaya tambahan.
+                        </p>
+
+                        <div class="space-y-3 pt-3 text-xs text-stone-300">
+                            <div class="p-3.5 rounded-xl bg-espresso-950 border border-stone-800/80 flex items-center gap-3">
+                                <i data-lucide="laptop" class="w-4 h-4 text-copper-400"></i>
+                                <span><strong>Indoor Working Zone:</strong> AC, tenang, stopkontak di setiap sudut.</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-espresso-950 border border-stone-800/80 flex items-center gap-3">
+                                <i data-lucide="trees" class="w-4 h-4 text-copper-400"></i>
+                                <span><strong>Outdoor Courtyard:</strong> Rindang, smoking area, cocok untuk rombongan.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="reservation-form" class="lg:col-span-7 bg-espresso-950 border border-stone-800 rounded-2xl p-6 space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs text-stone-400 mb-1.5">Nama Pemesan</label>
+                                <input type="text" id="res-name" placeholder="Contoh: Joel Felix" required
+                                    class="w-full bg-espresso-900 border border-stone-800 focus:border-copper-500 rounded-xl px-4 py-2.5 text-sm text-cream focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-stone-400 mb-1.5">Nomor WhatsApp</label>
+                                <input type="tel" id="res-phone" placeholder="0812-xxxx-xxxx" required
+                                    class="w-full bg-espresso-900 border border-stone-800 focus:border-copper-500 rounded-xl px-4 py-2.5 text-sm text-cream focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs text-stone-400 mb-1.5">Tanggal</label>
+                                <input type="date" id="res-date" required
+                                    class="w-full bg-espresso-900 border border-stone-800 focus:border-copper-500 rounded-xl px-3 py-2.5 text-xs text-cream focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-stone-400 mb-1.5">Jam Kedatangan</label>
+                                <input type="time" id="res-time" value="16:00" required
+                                    class="w-full bg-espresso-900 border border-stone-800 focus:border-copper-500 rounded-xl px-3 py-2.5 text-xs text-cream focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-stone-400 mb-1.5">Jumlah Tamu</label>
+                                <select id="res-guests" class="w-full bg-espresso-900 border border-stone-800 focus:border-copper-500 rounded-xl px-3 py-2.5 text-xs text-cream focus:outline-none">
+                                    <option value="2 Orang">2 Orang</option>
+                                    <option value="4 Orang">4 Orang</option>
+                                    <option value="6 Orang">6 Orang</option>
+                                    <option value="8+ Orang (Grup)">8+ Orang</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-stone-400 mb-1.5">Pilihan Area</label>
+                            <div class="grid grid-cols-3 gap-2.5">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="res-zone" value="Indoor AC" class="peer sr-only" checked>
+                                    <div class="text-center py-2.5 px-2 rounded-xl border border-stone-800 bg-espresso-900 text-xs text-stone-400 peer-checked:border-copper-500 peer-checked:text-copper-400 peer-checked:bg-copper-500/10 transition-all">
+                                        Indoor AC
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="res-zone" value="Outdoor Taman" class="peer sr-only">
+                                    <div class="text-center py-2.5 px-2 rounded-xl border border-stone-800 bg-espresso-900 text-xs text-stone-400 peer-checked:border-copper-500 peer-checked:text-copper-400 peer-checked:bg-copper-500/10 transition-all">
+                                        Outdoor
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="res-zone" value="Slow Bar" class="peer sr-only">
+                                    <div class="text-center py-2.5 px-2 rounded-xl border border-stone-800 bg-espresso-900 text-xs text-stone-400 peer-checked:border-copper-500 peer-checked:text-copper-400 peer-checked:bg-copper-500/10 transition-all">
+                                        Slow Bar
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-copper-500 hover:bg-copper-400 text-espresso-950 font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i>
+                            <span>Konfirmasi Reservasi Meja</span>
+                        </button>
+
+                        <!-- Notifikasi Sukses Reservasi -->
+                        <div id="res-feedback" class="hidden p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs leading-relaxed"></div>
+                    </form>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. LOKASI & JAM OPERASIONAL -->
+        <section id="lokasi" class="py-20 px-6 border-t border-stone-800/70">
+            <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
+                <div class="p-6 rounded-2xl bg-espresso-900 border border-stone-800">
+                    <i data-lucide="map-pin" class="w-5 h-5 text-copper-400 mb-3"></i>
+                    <h3 class="font-serif font-bold text-lg text-cream mb-1">Alamat Kafe</h3>
+                    <p class="text-sm text-stone-400 leading-relaxed">
+                        Jl. Sei Batang Hari No. 42, Babura, Kec. Medan Sunggal, Kota Medan, Sumatera Utara
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-espresso-900 border border-stone-800">
+                    <i data-lucide="clock" class="w-5 h-5 text-copper-400 mb-3"></i>
+                    <h3 class="font-serif font-bold text-lg text-cream mb-1">Jam Operasional</h3>
+                    <p class="text-sm text-stone-400 leading-relaxed">
+                        Senin – Jumat: 08.00 – 22.00 WIB<br>
+                        Sabtu – Minggu: 08.00 – 23.30 WIB
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-espresso-900 border border-stone-800">
+                    <i data-lucide="phone" class="w-5 h-5 text-copper-400 mb-3"></i>
+                    <h3 class="font-serif font-bold text-lg text-cream mb-1">Kontak & Acara</h3>
+                    <p class="text-sm text-stone-400 leading-relaxed">
+                        WhatsApp: +62 812-6000-8899<br>
+                        Instagram: @bhinnekabrew.id
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-stone-800/80 py-8 px-6 text-xs text-stone-500">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; <span id="year"></span> Bhinneka Brew Roastery. Website dirancang oleh Joel Felix Situmorang.</p>
+            <a href="../index.html" class="text-copper-400 hover:underline">&larr; Kembali ke Portofolio Utama</a>
+        </div>
+    </footer>
+
+    <!-- DRAWER KERANJANG PRE-ORDER (SLIDE-OVER) -->
+    <div id="cart-drawer" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden justify-end">
+        <div class="bg-espresso-900 border-l border-stone-800 w-full max-w-md h-full p-6 flex flex-col justify-between">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-stone-800">
+                    <div>
+                        <h3 class="font-serif font-bold text-lg text-cream">Pesanan Pick-Up</h3>
+                        <p class="text-xs text-stone-400">Ambil langsung di bar tanpa antre</p>
+                    </div>
+                    <button onclick="toggleCartDrawer()" class="p-2 rounded-full bg-espresso-950 text-stone-400 hover:text-cream">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div id="drawer-items" class="py-4 space-y-3 max-h-[55vh] overflow-y-auto">
+                    <!-- Item keranjang diisi JS -->
+                </div>
+            </div>
+
+            <div class="pt-4 border-t border-stone-800 space-y-4">
+                <div class="flex justify-between items-center">
+                    <span class="text-sm text-stone-400">Total Pembayaran</span>
+                    <span id="drawer-total" class="font-serif text-xl font-bold text-copper-400">Rp 0</span>
+                </div>
+                <button id="order-btn" onclick="submitPreOrder()" disabled
+                    class="w-full py-3.5 rounded-full bg-copper-500 hover:bg-copper-400 disabled:bg-stone-800 disabled:text-stone-500 text-espresso-950 font-bold text-sm transition-colors">
+                    Kirim Pesanan Pick-Up
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. DATA MENU BHINNEKA BREW
+        const menuData = [
+            {
+                id: 1,
+                name: 'Es Kopi Susu Bhinneka',
+                category: 'Signature',
+                price: 22000,
+                badge: 'Best Seller',
+                desc: 'Double shot espresso Arabika Gayo, susu segar creamy, dan gula aren organik.',
+                img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 2,
+                name: 'Japanese Iced V60',
+                category: 'Signature',
+                price: 26000,
+                badge: 'Single Origin',
+                desc: 'Seduhan manual filter Mandailing dengan profil rasa citrus, floral, dan bersih.',
+                img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 3,
+                name: 'Caramel Oat Latte',
+                category: 'Signature',
+                price: 30000,
+                badge: 'Oat Milk',
+                desc: 'Espresso house blend dengan susu gandum Oatside dan saus karamel buatan sendiri.',
+                img: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 4,
+                name: 'Uji Matcha Latte',
+                category: 'Non-Coffee',
+                price: 28000,
+                badge: 'Ceremonial',
+                desc: 'Bubuk matcha Jepang pilihan dikocok manual dengan susu segar dingin.',
+                img: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 5,
+                name: 'Artisan Dark Chocolate',
+                category: 'Non-Coffee',
+                price: 25000,
+                badge: '',
+                desc: 'Cokelat hitam 70% dari perkebunan Aceh dengan tekstur pekat dan tidak terlalu manis.',
+                img: 'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 6,
+                name: 'Almond Butter Croissant',
+                category: 'Kitchen',
+                price: 24000,
+                badge: 'Fresh Bake',
+                desc: 'Pastry renyah berlapis mentega Prancis dengan isian krim almond panggang.',
+                img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80'
+            }
+        ];
+
+        let activeFilter = 'Semua';
+        let preOrderCart = [];
+        const formatRp = (n) => 'Rp ' + n.toLocaleString('id-ID');
+
+        // 2. RENDER MENU
+        function renderMenu() {
+            const grid = document.getElementById('menu-grid');
+            const list = activeFilter === 'Semua' ? menuData : menuData.filter(m => m.category === activeFilter);
+
+            grid.innerHTML = list.map(item => `
+                <article class="rounded-2xl bg-espresso-950 border border-stone-800/90 overflow-hidden flex flex-col justify-between group hover:border-copper-500/50 transition-all">
+                    <div>
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            ${item.badge ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-espresso-950/85 backdrop-blur-xs text-copper-400 text-[10px] font-semibold border border-stone-800">${item.badge}</span>` : ''}
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <h3 class="font-serif font-bold text-lg text-cream leading-snug">${item.name}</h3>
+                                <span class="font-semibold text-sm text-copper-400 shrink-0">${formatRp(item.price)}</span>
+                            </div>
+                            <p class="text-xs text-stone-400 leading-relaxed">${item.desc}</p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5">
+                        <button onclick="addPreOrder(${item.id})" class="w-full py-2.5 rounded-xl bg-espresso-900 hover:bg-copper-500 text-stone-200 hover:text-espresso-950 font-semibold text-xs border border-stone-800 hover:border-copper-500 flex items-center justify-center gap-1.5 transition-all">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            <span>Tambah ke Pre-Order</span>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // Filter Tab Klik
+        document.querySelectorAll('.menu-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.menu-tab').forEach(t => {
+                    t.className = 'menu-tab px-4 py-2 rounded-full text-xs font-medium bg-espresso-900 text-stone-400 hover:text-cream border border-stone-800 transition-colors';
+                });
+                tab.className = 'menu-tab px-4 py-2 rounded-full text-xs font-semibold bg-copper-500 text-espresso-950 transition-colors';
+                activeFilter = tab.getAttribute('data-cat');
+                renderMenu();
+            });
+        });
+
+        // 3. KERANJANG PRE-ORDER
+        function addPreOrder(id) {
+            const product = menuData.find(m => m.id === id);
+            const existing = preOrderCart.find(c => c.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                preOrderCart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+        }
+
+        function changeCartQty(id, delta) {
+            const idx = preOrderCart.findIndex(c => c.id === id);
+            if (idx !== -1) {
+                preOrderCart[idx].qty += delta;
+                if (preOrderCart[idx].qty <= 0) preOrderCart.splice(idx, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = preOrderCart.reduce((sum, i) => sum + i.qty, 0);
+            const totalPrice = preOrderCart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+            document.getElementById('cart-badge').textContent = totalQty;
+            document.getElementById('drawer-total').textContent = formatRp(totalPrice);
+            document.getElementById('order-btn').disabled = preOrderCart.length === 0;
+
+            const container = document.getElementById('drawer-items');
+            if (preOrderCart.length === 0) {
+                container.innerHTML = `<p class="text-center text-stone-500 text-xs py-12">Belum ada menu yang dipilih.</p>`;
+            } else {
+                container.innerHTML = preOrderCart.map(item => `
+                    <div class="p-3 rounded-xl bg-espresso-950 border border-stone-800 flex items-center justify-between gap-3">
+                        <div class="min-w-0 flex-1">
+                            <p class="text-xs font-semibold text-cream truncate">${item.name}</p>
+                            <p class="text-[11px] text-copper-400">${formatRp(item.price * item.qty)}</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="changeCartQty(${item.id}, -1)" class="w-6 h-6 rounded-full bg-espresso-900 text-stone-300 text-xs font-bold">-</button>
+                            <span class="text-xs font-semibold w-4 text-center">${item.qty}</span>
+                            <button onclick="changeCartQty(${item.id}, 1)" class="w-6 h-6 rounded-full bg-espresso-900 text-stone-300 text-xs font-bold">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.toggle('hidden');
+            drawer.classList.toggle('flex');
+        }
+
+        function submitPreOrder() {
+            const total = preOrderCart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            const orderCode = 'BB-' + Math.floor(100 + Math.random() * 900);
+            alert(`Pesanan Pick-Up Berhasil Dibuat!\n\nKode Ambil: ${orderCode}\nTotal: ${formatRp(total)}\n\nSilakan tunjukkan kode ini di kasir Bhinneka Brew dalam 15 menit.`);
+            preOrderCart = [];
+            updateCartUI();
+            toggleCartDrawer();
+        }
+
+        // 4. FORM RESERVASI MEJA
+        document.getElementById('res-date').valueAsDate = new Date();
+        document.getElementById('reservation-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('res-name').value;
+            const date = document.getElementById('res-date').value;
+            const time = document.getElementById('res-time').value;
+            const guests = document.getElementById('res-guests').value;
+            const zone = document.querySelector('input[name="res-zone"]:checked').value;
+
+            const feedback = document.getElementById('res-feedback');
+            feedback.innerHTML = `<strong>Reservasi Terkonfirmasi!</strong> Meja area <strong>${zone}</strong> untuk <strong>${guests}</strong> atas nama <strong>${name}</strong> pada tanggal <strong>${date} pukul ${time} WIB</strong> telah dicatat.`;
+            feedback.classList.remove('hidden');
+        });
+
+        // Inisialisasi
+        document.getElementById('year').textContent = new Date().getFullYear();
+        renderMenu();
+        updateCartUI();
+    </script>
+</body>
+</html>
